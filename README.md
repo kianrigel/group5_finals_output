@@ -1,59 +1,219 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Group 5 - Task Management API
+### Laravel API with OAuth 1.0 Authentication
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Members and Roles
+Name | Role 
+Angelique Elomina | Database Designer 
+Lady Ayessa Gatdula | Model Developer 
+Kian Rigel Perez | CRUD & Analytics API Developer 
+Jabez Malaborbor | Relationship API Developer 
+Charles Pulido | Documentation & Testing 
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## System Description
+A RESTful API built with Laravel for managing tasks assigned to users within projects. 
+Secured with OAuth 1.0 HMAC-SHA1 authentication.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
+- **Framework:** Laravel 11
+- **Database:** PostgreSQL
+- **Authentication:** OAuth 1.0 (HMAC-SHA1)
+- **Testing:** Postman
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## How to Run the Project
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Requirements
+- PHP 8.2 or higher
+- Composer
+- PostgreSQL
+- Laravel 11
 
-## Laravel Sponsors
+### Installation Steps
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Step 1 - Clone the repository:**
+```bash
+git clone https://github.com/kianrigel/group5_finals_output.git
+cd group5_finals_output
+```
 
-### Premium Partners
+**Step 2 - Install dependencies:**
+```bash
+composer install
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**Step 3 - Copy the environment file:**
+```bash
+cp .env.example .env
+```
 
-## Contributing
+**Step 4 - Generate application key:**
+```bash
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Step 5 - Configure your database in the .env file:**
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=task_management_api
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
 
-## Code of Conduct
+**Step 6 - Run migrations and seed the database:**
+```bash
+php artisan migrate:fresh
+php artisan db:seed
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Step 7 - Start the server:**
+```bash
+php artisan serve
+```
 
-## Security Vulnerabilities
+The API will be running at `http://127.0.0.1:8000`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Authentication - OAuth 1.0
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This API uses OAuth 1.0 authentication with HMAC-SHA1 signatures.
+
+### Step 1 - Register to get your OAuth credentials:
+- **Method:** POST
+- **URL:** `http://127.0.0.1:8000/api/oauth/register`
+- **No authentication required for this endpoint**
+
+**Response:**
+```json
+{
+    "message": "OAuth client registered successfully",
+    "consumer_key": "your_consumer_key",
+    "consumer_secret": "your_consumer_secret",
+    "instructions": "Use these credentials in Postman under Authorization - OAuth 1.0 with HMAC-SHA1"
+}
+```
+
+### Step 2 - Use your credentials on every request:
+Add `?consumer_key=your_consumer_key` to every API request URL.
+
+---
+
+## API Endpoints
+
+### Users
+Method | Endpoint | Description 
+
+GET | `/api/users?consumer_key=` | Get all users 
+GET | `/api/users/{id}?consumer_key=` | Get user by ID 
+POST | `/api/users?consumer_key=` | Create a new user 
+PUT | `/api/users/{id}?consumer_key=` | Update a user 
+DELETE | `/api/users/{id}?consumer_key=` | Delete a user 
+
+### Projects
+Method | Endpoint | Description 
+
+GET | `/api/projects?consumer_key=` | Get all projects 
+GET | `/api/projects/{id}?consumer_key=` | Get project by ID 
+POST | `/api/projects?consumer_key=` | Create a new project 
+PUT | `/api/projects/{id}?consumer_key=` | Update a project 
+DELETE | `/api/projects/{id}?consumer_key=` | Delete a project 
+
+### Tasks
+Method | Endpoint | Description
+
+GET | `/api/tasks?consumer_key=` | Get all tasks 
+GET | `/api/tasks/{id}?consumer_key=` | Get task by ID 
+POST | `/api/tasks?consumer_key=` | Create a new task 
+PUT | `/api/tasks/{id}?consumer_key=` | Update a task 
+DELETE | `/api/tasks/{id}?consumer_key=` | Delete a task 
+
+### Relationship Queries
+Method | Endpoint | Description 
+
+GET | `/api/users/{id}/tasks?consumer_key=` | Get all tasks for a user 
+GET | `/api/users/{id}/projects?consumer_key=` | Get all projects for a user 
+GET | `/api/projects/{id}/tasks?consumer_key=` | Get all tasks for a project 
+
+### Analytics
+Method | Endpoint | Description 
+
+GET | `/api/analytics/tasks-per-user?consumer_key=` | Task count per user 
+GET | `/api/analytics/task-status?consumer_key=` | Completed vs pending tasks 
+GET | `/api/analytics/tasks-per-project?consumer_key=` | Task count per project 
+
+---
+
+## Example Requests
+
+### Create a User
+**POST** `http://127.0.0.1:8000/api/users?consumer_key=your_key`
+```json
+{
+    "name": "Juan Dela Cruz",
+    "email": "juan@example.com",
+    "password": "password123"
+}
+```
+
+### Create a Project
+**POST** `http://127.0.0.1:8000/api/projects?consumer_key=your_key`
+```json
+{
+    "name": "Website Redesign",
+    "description": "Redesign the company website",
+    "user_id": 1
+}
+```
+
+### Create a Task
+**POST** `http://127.0.0.1:8000/api/tasks?consumer_key=your_key`
+```json
+{
+    "title": "Design Homepage",
+    "description": "Create mockups for the homepage",
+    "status": "pending",
+    "user_id": 1,
+    "project_id": 1
+}
+```
+
+### Update Task Status
+**PUT** `http://127.0.0.1:8000/api/tasks/1?consumer_key=your_key`
+```json
+{
+    "status": "completed"
+}
+```
+
+---
+
+## Database Structure
+
+### Tables
+- **users** - stores user accounts
+- **projects** - stores projects owned by users
+- **tasks** - stores tasks assigned to users within projects
+- **oauth_clients** - stores OAuth 1.0 consumer keys and secrets
+
+### Relationships
+- A **User** has many **Projects**
+- A **User** has many **Tasks**
+- A **Project** belongs to a **User**
+- A **Project** has many **Tasks**
+- A **Task** belongs to a **User**
+- A **Task** belongs to a **Project**
+
+---
+
+## OAuth 1.0 Authentication Flow
+1. Client sends POST to `/api/oauth/register`
+2. Server generates unique `consumer_key` and `consumer_secret`
+3. Credentials are stored in the `oauth_clients` table
+4. Client includes `consumer_key` in every subsequent request
+5. Server middleware validates the key on every protected endpoint
+6. Invalid or missing keys return a `401 Unauthorized` response
